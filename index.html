@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lea ❤️ Aaliyah</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', cursive;
+  background: linear-gradient(to bottom, #ffb6c1, #ffc0cb);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  margin-top: 40px;
+  color: #b30047;
+  font-size: 2.5em;
+}
+
+p {
+  color: #800033;
+  font-size: 1.2em;
+  max-width: 600px;
+  margin: auto;
+}
+
+.gallery {
+  margin: 30px auto;
+  width: 90%;
+  max-width: 400px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 0 15px pink;
+  display: none;
+}
+
+.gallery img.active {
+  display: block;
+}
+
+button {
+  background: #ff4d88;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  font-size: 1.1em;
+  border-radius: 25px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff1a66;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: 0;
+  color: pink;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+iframe {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine’s Day Baby 💖</h1>
+
+<p>
+My baby, every day with you feels like magic.  
+You make my world brighter, my heart warmer,  
+and my life more beautiful just by being in it.
+
+I’m so grateful for you, for your smile,  
+your love, and everything we share.
+
+I choose you. Always. 💕
+</p>
+
+<div class="gallery">
+  <img src="PHOTO1.jpg" class="active">
+  <img src="PHOTO2.jpg">
+  <img src="PHOTO3.jpg">
+</div>
+
+<h2>Will You Be My Valentine? 💘</h2>
+
+<button onclick="yesClick()">YES 💖</button>
+<button onclick="noClick()">NO 🙈</button>
+
+<h2 id="answer" style="color:#b30047;"></h2>
+
+<!-- Kehlani - Melt -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/6mY6ZJ-6I1w?autoplay=1&loop=1&playlist=6mY6ZJ-6I1w"
+allow="autoplay">
+</iframe>
+
+<script>
+let index = 0;
+const images = document.querySelectorAll(".gallery img");
+
+setInterval(() => {
+  images[index].classList.remove("active");
+  index = (index + 1) % images.length;
+  images[index].classList.add("active");
+}, 3000);
+
+function yesClick() {
+  document.getElementById("answer").innerHTML =
+    "YEA NIGHA, I love you so much Baby!<br>Forever Yours, Lea 💕";
+}
+
+function noClick() {
+  document.getElementById("answer").innerHTML =
+    "Oops 😅 Wrong button niggeR… try again ";
+}
+
+// Hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  const hearts = ["❤️","💖","💕","💘"];
+  heart.className = "heart";
+  heart.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (20 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
